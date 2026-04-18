@@ -1,0 +1,22 @@
+{
+  "name": "97235",
+  "version": "1.0.0",
+  "description": "",
+  "main": "1-fundamentos.js",
+  "scripts": {
+    "start": "node 1-fundamentos.js",
+    "dev": "node --watch 1-fundamentos.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nirbeat/coderBack1_97235.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Nirbeat/coderBack1_97235/issues"
+  },
+  "homepage": "https://github.com/Nirbeat/coderBack1_97235#readme"
+}
