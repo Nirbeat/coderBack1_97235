@@ -192,6 +192,7 @@
         "thumbnails": []
     },
     {
+        "id": 20,
         "title": "Notebook Gamer 15.6\"",
         "description": "Laptop i7 16GB RAM RTX 3050",
         "price": "210000",
@@ -200,5 +201,51 @@
         "status": true,
         "code": "tec008",
         "thumbnails": []
+    },
+    {
+        "title": "afafaf",
+        "description": "adadsasd",
+        "price": "5343",
+        "category": "asdasd",
+        "stock": "651",
+        "status": "on",
+        "code": "asdasd",
+        "id": 21
+    },
+    {
+        "title": "afafaf",
+        "description": "adadsasd",
+        "price": "5343",
+        "category": "asdasd",
+        "stock": "651",
+        "status": true,
+        "code": "asdasd",
+        "id": 22
+    },
+    {
+        "title": "asdsad",
+        "description": "adadsasd",
+        "price": "4463",
+        "category": "asdasd",
+        "stock": "651",
+        "status": true,
+        "code": "asdasd",
+        "thumbnails": [
+            "C:\\Users\\maxin\\OneDrive\\Escritorio\\CoderHouse\\back 1\\97235\\src\\public\\img\\a realistic square-f.png"
+        ],
+        "id": 23
+    },
+    {
+        "title": "asdsad",
+        "description": "adadsasd",
+        "price": "4463",
+        "category": "asdasd",
+        "stock": "651",
+        "status": true,
+        "code": "asdasd",
+        "thumbnails": [
+            "C:\\Users\\maxin\\OneDrive\\Escritorio\\CoderHouse\\back 1\\97235\\src\\public\\img\\a realistic square-f.png"
+        ],
+        "id": 24
     }
 ]

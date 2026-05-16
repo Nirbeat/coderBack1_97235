@@ -1,5 +1,4 @@
 import express from "express";
-import ProductManager from "./dao/ProductManager.js";
 import { engine } from "express-handlebars";
 import productsRouter from "./routes/products.router.js";
 import viewsRouter from "./routes/views.routes.js"
@@ -16,9 +15,9 @@ app.engine("handlebars", engine({
 app.set("view engine", "handlebars");
 app.set("views", root + "/views");
 
-app.listen(3000, () => {
-    console.log("server levantado");
-});
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 
 app.use(express.static(root + "/public"));
 
@@ -27,4 +26,8 @@ app.use("/", viewsRouter);
 
 app.use(async (err, req, res, next) => {
     res.status(404).json({ error: err.message })
+});
+
+app.listen(3000, () => {
+    console.log("server levantado");
 });
