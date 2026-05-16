@@ -1,30 +1,33 @@
+// CREAR APLICACION EXPRESS PARA CHAT DESDE CERO
 import express from "express";
-import ProductManager from "./dao/ProductManager.js";
+import { __dirname } from "./utils.js";
+// IMPORTAMOS EL SOCKET.IO
+import { Server } from "socket.io";
+import viewsRouter from "./routes/views.router.js";
 import { engine } from "express-handlebars";
-import productsRouter from "./routes/products.router.js";
-import viewsRouter from "./routes/views.routes.js"
-import { root } from "./utils.js";
 
 const app = express();
 
-app.engine("handlebars", engine({
-    helpers: {
-        isStock: (stock, min) => stock > min
-    },
-    partialsDir: root + "/views/partials"
-}));
-app.set("view engine", "handlebars");
-app.set("views", root + "/views");
+app.use(express.static(__dirname + "/public"));
 
-app.listen(3000, () => {
-    console.log("server levantado");
+app.engine("handlebars", engine());
+app.set("view engine", "handlebars");
+app.set("views", __dirname + "/views");
+
+app.use("/", viewsRouter);
+
+const httpServer = app.listen(3000, () => {
+    console.log("server en puerto 3000");
 });
 
-app.use(express.static(root + "/public"));
+const socketServer = new Server(httpServer);
 
-app.use("/api/products", productsRouter);
-app.use("/", viewsRouter);
-// aca caen los next que estan "huerfanos" en las rutas
-app.use(async (err, req, res, next) => {
-    res.status(404).json({ error: err.message })
+socketServer.on("connection", (clientSocket) => {
+    // console.log("se ha conectado un cliente", clientSocket.id);
+    clientSocket.on("new-message", (message) => {
+        socketServer.emit("send-message", { message, id: clientSocket.id }) //el server manda a todos
+        // clientSocket.emit("send-message", message) //el server manda al emisor
+        // clientSocket.broadcast.emit("send-message", message) //envia a todos MENOS al emisor
+    })
+    clientSocket.broadcast.emit("new-user-connected", clientSocket.id)
 });
