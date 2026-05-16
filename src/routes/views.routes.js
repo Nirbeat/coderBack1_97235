@@ -21,6 +21,13 @@ router.get("/products", async (req, res, next) => {
     } catch (error) {
         next(error);
     }
-})
+});
 
+router.get("/create-product", async (req, res, next) => {
+    try {
+        res.render("product-form")
+    } catch (error) {
+        next(error)
+    }
+})
 export default router;
