@@ -3,6 +3,7 @@ import { engine } from "express-handlebars";
 import productsRouter from "./routes/products.router.js";
 import viewsRouter from "./routes/views.routes.js"
 import { root } from "./utils.js";
+import { connectToMongo } from "./config/database.js";
 
 const app = express();
 
@@ -30,4 +31,7 @@ app.use(async (err, req, res, next) => {
 
 app.listen(3000, () => {
     console.log("server levantado");
+    // aca iria mi conexion a la base de datos
+    connectToMongo().then(() => console.log("conectado a DB")
+    )
 });
